@@ -1,0 +1,315 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #0B1416;
+    color: #D7DADC;
+    line-height: 1.5;
+}
+
+/* Navbar stile Reddit */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background-color: #1A282D;
+    border-bottom: 1px solid #343536;
+    padding: 10px 24px;
+}
+
+nav .logo {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #FFFFFF;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav .logo span {
+    background-color: #FF4500;
+    color: #FFFFFF;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+}
+
+nav a {
+    color: #D7DADC;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 8px 16px;
+    border-radius: 999px;
+    transition: background-color 0.2s;
+}
+
+nav a:hover {
+    background-color: #27373D;
+    color: #FFFFFF;
+}
+
+nav a.btn-crea {
+    background-color: #FF4500;
+    color: #FFFFFF;
+}
+
+nav a.btn-crea:hover {
+    background-color: #E03D00;
+}
+
+/* Container centrale stile Feed */
+main {
+    max-width: 740px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.header-feed {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #343536;
+}
+
+h1 {
+    color: #FFFFFF;
+    font-size: 1.4rem;
+    margin: 0;
+}
+
+/* Card dei Post (una sotto l'altra, stile Reddit) */
+.feed {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.post-card {
+    background-color: #1A282D;
+    border: 1px solid #343536;
+    border-radius: 12px;
+    padding: 16px 20px;
+    transition: border-color 0.2s;
+}
+
+.post-card:hover {
+    border-color: #818384;
+}
+
+.post-meta {
+    font-size: 0.78rem;
+    color: #818384;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.post-badge {
+    background-color: #27373D;
+    color: #4FBCFF;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.72rem;
+}
+
+.post-titolo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 12px 0;
+}
+
+.post-sezione {
+    background-color: #121E22;
+    border-left: 3px solid #FF4500;
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 10px;
+}
+
+.post-sezione-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #818384;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.post-contenuto {
+    font-size: 0.95rem;
+    color: #D7DADC;
+    margin: 0;
+}
+
+/* Barra azioni in fondo al post (pronta anche per Modulo 4 e Modulo 9) */
+.post-azioni {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid #27373D;
+}
+
+/* Form stile Reddit */
+.form-card {
+    background-color: #1A282D;
+    border: 1px solid #343536;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+form label {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #D7DADC;
+}
+
+form label:first-of-type {
+    margin-top: 0;
+}
+
+input[type=text], input[type=password], textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: #0B1416;
+    border: 1px solid #343536;
+    border-radius: 8px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+input[type=text]:focus, input[type=password]:focus, textarea:focus {
+    outline: none;
+    border-color: #4FBCFF;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Pulsanti stile Pill */
+.pulsante {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 18px;
+    background-color: #FF4500;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s, opacity 0.2s;
+}
+
+.pulsante:hover {
+    background-color: #E03D00;
+}
+
+.pulsante.secondario {
+    background-color: #27373D;
+    color: #D7DADC;
+}
+
+.pulsante.secondario:hover {
+    background-color: #344951;
+    color: #FFFFFF;
+}
+
+.pulsante.rosso {
+    background-color: rgba(230, 57, 70, 0.15);
+    color: #FF5A65;
+    border: 1px solid rgba(230, 57, 70, 0.4);
+}
+
+.pulsante.rosso:hover {
+    background-color: #E63946;
+    color: #FFFFFF;
+}
+
+.form-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* Messaggi di avviso */
+.messaggio {
+    padding: 12px 16px;
+    background-color: rgba(42, 157, 143, 0.2);
+    border: 1px solid #2A9D8F;
+    color: #80ED99;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+}
+
+.errore {
+    background-color: rgba(230, 57, 70, 0.2);
+    border-color: #E63946;
+    color: #FF8FA3;
+}
+
+/* Pillole Voto stile Reddit */
+.voti-gruppo {
+    display: inline-flex;
+    align-items: center;
+    background-color: #121E22;
+    border: 1px solid #343536;
+    border-radius: 999px;
+    padding: 2px;
+    gap: 4px;
+}
+
+.btn-voto {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    color: #D7DADC;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-voto:hover {
+    background-color: #27373D;
+}
+
+.btn-voto.up.attivo {
+    background-color: #FF4500;
+    color: #FFFFFF;
+}
+
+.btn-voto.down.attivo {
+    background-color: #7193FF;
+    color: #FFFFFF;
+}
