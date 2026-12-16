@@ -1,7 +1,7 @@
 <?php
 require 'config.php';
 
-// Se già loggato, torna al feed
+// se già loggato, torna al feed
 if (isset($_SESSION['utente_id'])) {
     header('Location: index.php');
     exit;
@@ -10,11 +10,13 @@ if (isset($_SESSION['utente_id'])) {
 $messaggio = '';
 $errore = false;
 
+// gestione invio del form di registrazione con metodo POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
     $confermaPassword = $_POST['conferma_password'] ?? '';
 
+    // validazione dei campi del form
     if ($username === '' || $password === '' || $confermaPassword === '') {
         $messaggio = 'Compila tutti i campi.';
         $errore = true;
@@ -25,17 +27,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $messaggio = 'La password deve contenere almeno 4 caratteri.';
         $errore = true;
     } else {
-        // Verifica che lo username non esista già
+        // verifica che username non esista già
         $controllo = $connessione->prepare('SELECT id FROM utenti WHERE username = :username');
         $controllo->execute([':username' => $username]);
 
+        // fetch() restituisce una riga se l'utente esiste già, altrimenti false
         if ($controllo->fetch()) {
             $messaggio = 'Questo nome utente è già stato scelto.';
             $errore = true;
         } else {
-            // Modulo 6: hashing sicuro con PASSWORD_DEFAULT
+
+            // Modulo 6: trasforma la password in chiaro in un hash crittografico sicuro prima di salvarla
             $hash = password_hash($password, PASSWORD_DEFAULT);
 
+            // inserisce il nuovo utente nel database
             $istruzione = $connessione->prepare(
                 'INSERT INTO utenti (username, password_hash) VALUES (:username, :password_hash)'
             );
@@ -44,6 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':password_hash' => $hash,
             ]);
 
+            // reindirizza alla pagina di login con parametro GET per mostrare messaggio di registrazione completata
             header('Location: login.php?registrato=1');
             exit;
         }
@@ -53,6 +59,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 require 'header.php';
 ?>
 
+<!--
+    STRUTTURA INTERFACCIA HTML DELLA REGISTRAZIONE
+-->
+    
 <div class="header-feed">
     <h1>Registrati a r/FortniteCommunity</h1>
 </div>

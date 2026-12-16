@@ -4,10 +4,10 @@ richiediLogin();
 require 'Loadout.php';
 
 $utenteCorrenteId = (int) $_SESSION['utente_id'];
-$id = isset($_GET['id']) ? (int) $_GET['id'] : (int) ($_POST['id'] ?? 0);
-$loadout = Loadout::trovaPerId($connessione, $id);
+$id = isset($_GET['id']) ? (int) $_GET['id'] : (int) ($_POST['id'] ?? 0); // Ottieni l'ID del loadout da modificare da GET o POST
+$loadout = Loadout::trovaPerId($connessione, $id); // trova il loadout tramite la sua chiave primaria id
 
-// Verifica sicurezza: esiste ed è dell'utente loggato?
+// Se il loadout non esiste o non appartiene all'utente corrente, reindirizza alla pagina principale
 if (!$loadout || $loadout->utenteId !== $utenteCorrenteId) {
     header('Location: index.php');
     exit;
@@ -16,15 +16,18 @@ if (!$loadout || $loadout->utenteId !== $utenteCorrenteId) {
 $messaggio = '';
 $errore = false;
 
+// gestisce l'invio del form con i dati aggiornati tramite metodo POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nome = trim($_POST['nome'] ?? '');
     $armi = trim($_POST['armi'] ?? '');
     $strategia = trim($_POST['strategia'] ?? '');
 
+    // controlla che nessun campo sia stato svuotato
     if ($nome === '' || $armi === '' || $strategia === '') {
         $messaggio = 'Tutti i campi sono obbligatori.';
         $errore = true;
     } else {
+        // aggiorna i dati del loadout con i nuovi valori
         $loadout->nome = $nome;
         $loadout->armi = $armi;
         $loadout->strategia = $strategia;
@@ -38,6 +41,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 require 'header.php';
 ?>
 
+<!--
+    STRUTTURAINTERFACCIA HTML DELLA MODIFICA DEL LOADOUT
+-->
+    
 <div class="header-feed">
     <h1>Modifica il tuo Loadout</h1>
     <a href="elimina.php" class="pulsante secondario">← Annulla</a>

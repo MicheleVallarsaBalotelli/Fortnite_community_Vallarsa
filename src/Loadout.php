@@ -31,15 +31,16 @@ class Loadout
     // restituisce tutti i loadout ordinati dal più recente come array di oggetti Loadout
     public static function tutti(PDO $connessione, ?int $utenteCorrenteId = null): array
     {
+        // coalesce trasforma i valori null in 0 
+        // LEFT JOIN per includere anche i loadout senza voti
         $sql = 'SELECT loadout.*,
                        utenti.username AS autore,
-                       // coalesce trasforma i valori null in 0 
                        COALESCE(SUM(CASE WHEN voti.valore = 1 THEN 1 ELSE 0 END), 0) AS voti_positivi,
                        COALESCE(SUM(CASE WHEN voti.valore = -1 THEN 1 ELSE 0 END), 0) AS voti_negativi,
                        MAX(CASE WHEN voti.utente_id = :utente_corrente THEN voti.valore ELSE NULL END) AS voto_utente
                 FROM loadout
                 JOIN utenti ON loadout.utente_id = utenti.id
-                LEFT JOIN voti ON loadout.id = voti.loadout_id // LEFT JOIN per includere anche i loadout senza voti
+                LEFT JOIN voti ON loadout.id = voti.loadout_id 
                 GROUP BY loadout.id, utenti.username
                 ORDER BY loadout.data_inserimento DESC';
 
