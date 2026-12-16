@@ -26,12 +26,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $istruzione->execute([':username' => $username]);
         $utenteTrovato = $istruzione->fetch();
 
-        // Modulo 6: verifica tramite password_verify()
+        // Verifica tramite password_verify()
         if ($utenteTrovato && password_verify($password, $utenteTrovato['password_hash'])) {
-            session_regenerate_id(true);
             $_SESSION['utente_id'] = (int) $utenteTrovato['id'];
             $_SESSION['username'] = $utenteTrovato['username'];
 
+            session_write_close();
             header('Location: index.php');
             exit;
         } else {

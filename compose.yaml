@@ -43,3 +43,17 @@ services:
 
 volumes:
   dati_db:
+
+
+# comandi docker-compose:
+# docker-compose up -d --build
+# docker compose down -v
+
+# per riavii normali senza rebuild:
+# docker compose up -d
+# docker compose down
+# docker compose ps (per vedere lo stato dei container)
+
+#indirizzi da aprire nel browser:
+# http://localhost:${WEB_PORT} per il sito web  --> 8081
+# http://localhost:${PHPMYADMIN_PORT} per phpmyadmin --> 8083

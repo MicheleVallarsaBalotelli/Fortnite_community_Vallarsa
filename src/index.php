@@ -3,14 +3,20 @@ require 'config.php';
 require 'Loadout.php';
 
 $utenteCorrenteId = isset($_SESSION['utente_id']) ? (int) $_SESSION['utente_id'] : null;
-$elencoLoadout = Loadout::tutti($connessione, $utenteCorrenteId);
+$elencoLoadout = Loadout::tutti($connessione, $utenteCorrenteId); // recupera tutti i loadout dal database, come array di oggetti
 
 require 'header.php';
+
+
+/*
+ * se l'utente è autenticato, abilita i pulsanti per votare e mostra
+ * i tasti "modifica" ed "elimina" esclusivamente sui post pubblicati dall'utente stesso
+ */
 ?>
 
 <div class="header-feed">
     <h1>Post recenti in r/FortniteCommunity</h1>
-    <?php if ($utenteCorrenteId): ?>
+    <?php if ($utenteCorrenteId !== null): ?>
         <a href="inserisci.php" class="pulsante">+ Nuovo Loadout</a>
     <?php endif; ?>
 </div>

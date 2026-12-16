@@ -29,3 +29,11 @@
         <?php endif; ?>
     </nav>
     <main>
+
+    <!--
+    file viene incluso all'inizio di tutte le pagine per evitare di duplicare la struttura HTML di base
+    (<head>, foglio di stile stile.css, <body> e apertura di <main>)
+    Contiene inoltre la barra di navigazione dinamica: controllando $_SESSION['utente_id'], mostra "Accedi" e "Registrati"
+    agli utenti ospiti, oppure i link alle funzioni riservate ("Gestisci Post", "+ Crea Post"), lo username e il "Logout"
+    agli utenti autenticati.
+-->

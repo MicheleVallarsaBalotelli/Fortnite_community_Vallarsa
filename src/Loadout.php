@@ -13,7 +13,7 @@ class Loadout
     public int $votiNegativi;
     public ?int $votoUtente;
 
-    // Costruttore che accetta l'array associativo restituito da PDO
+    // costruttore richiesto dal modulo 8, riceve un array associativo restituito da PDO e inizializza l'oggetto
     public function __construct(array $dati = [])
     {
         $this->id = isset($dati['id']) ? (int) $dati['id'] : null;
@@ -28,17 +28,18 @@ class Loadout
         $this->votoUtente = isset($dati['voto_utente']) ? (int) $dati['voto_utente'] : null;
     }
 
-    // Restituisce tutti i loadout con autore, totale voti e voto dell'utente collegato
+    // restituisce tutti i loadout ordinati dal più recente come array di oggetti Loadout
     public static function tutti(PDO $connessione, ?int $utenteCorrenteId = null): array
     {
         $sql = 'SELECT loadout.*,
                        utenti.username AS autore,
+                       // coalesce trasforma i valori null in 0 
                        COALESCE(SUM(CASE WHEN voti.valore = 1 THEN 1 ELSE 0 END), 0) AS voti_positivi,
                        COALESCE(SUM(CASE WHEN voti.valore = -1 THEN 1 ELSE 0 END), 0) AS voti_negativi,
                        MAX(CASE WHEN voti.utente_id = :utente_corrente THEN voti.valore ELSE NULL END) AS voto_utente
                 FROM loadout
                 JOIN utenti ON loadout.utente_id = utenti.id
-                LEFT JOIN voti ON loadout.id = voti.loadout_id
+                LEFT JOIN voti ON loadout.id = voti.loadout_id // LEFT JOIN per includere anche i loadout senza voti
                 GROUP BY loadout.id, utenti.username
                 ORDER BY loadout.data_inserimento DESC';
 
@@ -46,6 +47,7 @@ class Loadout
         $istruzione->execute([':utente_corrente' => $utenteCorrenteId]);
         $righe = $istruzione->fetchAll();
 
+        // rasforma ogni riga restituita dal db in un oggetto della classe Loadout
         $elenco = [];
         foreach ($righe as $riga) {
             $elenco[] = new Loadout($riga);
@@ -53,7 +55,7 @@ class Loadout
         return $elenco;
     }
 
-    // Restituisce solo i loadout appartenenti a uno specifico utente
+    // restituisce solo i loadout pubblicati dallo specifico utente (usato in elimina.php)
     public static function tuttiPerUtente(PDO $connessione, int $utenteId): array
     {
         $sql = 'SELECT loadout.*, utenti.username AS autore
@@ -72,7 +74,7 @@ class Loadout
         return $elenco;
     }
 
-    // Trova un singolo loadout per ID
+    // cerca un singolo loadout tramite la sua chiave primaria id; restituisce l'oggetto Loadout oppure null
     public static function trovaPerId(PDO $connessione, int $id): ?Loadout
     {
         $sql = 'SELECT loadout.*, utenti.username AS autore
@@ -86,7 +88,7 @@ class Loadout
         return $riga ? new Loadout($riga) : null;
     }
 
-    // Inserisce il loadout associandolo all'utente_id
+    // inserisce il loadout associandolo all'utente_id
     public function inserisci(PDO $connessione): bool
     {
         $istruzione = $connessione->prepare(
@@ -100,7 +102,7 @@ class Loadout
         ]);
     }
 
-    // Aggiorna solo se il post appartiene all'utente specificato
+    // aggiorna solo se il post appartiene all'utente specificato
     public function aggiorna(PDO $connessione, int $utenteId): bool
     {
         $istruzione = $connessione->prepare(
@@ -117,7 +119,7 @@ class Loadout
         ]);
     }
 
-    // Elimina solo se il post appartiene all'utente specificato
+    // elimina solo se il post appartiene all'utente specificato
     public static function elimina(PDO $connessione, int $id, int $utenteId): bool
     {
         $istruzione = $connessione->prepare(

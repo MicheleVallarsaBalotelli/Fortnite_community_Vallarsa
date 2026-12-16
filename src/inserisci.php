@@ -3,26 +3,34 @@ require 'config.php';
 richiediLogin();
 require 'Loadout.php';
 
+// variabili per gestione errori e messaggi di conferma
 $messaggio = '';
 $errore = false;
 
+// gestione della richiesta POST per inserire un nuovo loadout
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    // recupera i dati inviati dall'utente
     $nome = trim($_POST['nome'] ?? '');
     $armi = trim($_POST['armi'] ?? '');
     $strategia = trim($_POST['strategia'] ?? '');
 
+    // controllo campi obbligatori 
     if ($nome === '' || $armi === '' || $strategia === '') {
         $messaggio = 'Compila tutti i campi prima di pubblicare.';
         $errore = true;
     } else {
+        // crea un nuovo oggetto Loadout e lo associa all'id dell'utente loggato alla sessione
         $nuovoLoadout = new Loadout([
             'utente_id' => $_SESSION['utente_id'],
             'nome' => $nome,
             'armi' => $armi,
             'strategia' => $strategia,
         ]);
+        // inserisce il nuovo loadout nel database
         $nuovoLoadout->inserisci($connessione);
 
+        // reindirizza l'utente alla pagina principale dopo l'inserimento
         header('Location: index.php');
         exit;
     }

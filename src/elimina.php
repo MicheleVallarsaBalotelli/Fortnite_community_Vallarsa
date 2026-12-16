@@ -1,13 +1,13 @@
 <?php
-require 'config.php';
-richiediLogin();
-require 'Loadout.php';
+require 'config.php'; // connessione al db e avvia la sessione
+richiediLogin(); // verifica se l'utente è loggato, altrimenti reindirizza al login
+require 'Loadout.php'; // include la classe Loadout per gestire i loadout come oggetti
 
-$utenteCorrenteId = (int) $_SESSION['utente_id'];
+$utenteCorrenteId = (int) $_SESSION['utente_id']; // recupera l'id di sessione dell'utente loggato
 
-// Eliminazione verificando il proprietario lato server
+// Gestione della richiesta POST per eliminare un loadout
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id'])) {
-    Loadout::elimina($connessione, (int) $_POST['id'], $utenteCorrenteId);
+    Loadout::elimina($connessione, (int) $_POST['id'], $utenteCorrenteId); // elimina il loadout solo se appartiene all'utente loggato
 
     header('Location: elimina.php');
     exit;
@@ -16,8 +16,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id'])) {
 // Carica esclusivamente i post dell'utente loggato
 $elencoLoadout = Loadout::tuttiPerUtente($connessione, $utenteCorrenteId);
 
-require 'header.php';
+require 'header.php'; // intestazione HTML e barra di navigazione
 ?>
+
+
+
+
+
 
 <div class="header-feed">
     <h1>I miei Loadout (u/<?= htmlspecialchars($_SESSION['username']) ?>)</h1>
@@ -28,7 +33,7 @@ require 'header.php';
     <div class="post-card">
         <p>Non hai ancora pubblicato nessun loadout.</p>
     </div>
-<?php else: ?>
+<?php else: ?> 
     <div class="feed">
         <?php foreach ($elencoLoadout as $loadout): ?>
             <article class="post-card">
